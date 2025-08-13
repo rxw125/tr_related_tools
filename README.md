@@ -1,12 +1,12 @@
-## 该系列脚本主要用于基于TRF进行家系的STR和VNTR检验
+## Core scripts for STR and VNTR analysis based on TRF
 
-### TR_Dect
-基于TRF进行检测的脚本，可以输入一个样本的bam，也可以同时分析一个家系的bam
+### TR_Detect
+​​Description​​: Scripts for detecting tandem repeats (TR) using Tandem Repeat Finder (TRF). Supports input from a single sample's BAM file or simultaneous analysis of a family cohort's BAM files.
 
 
 ### Stat
-对结果进行统计学检验相关脚本
+Description​​: Scripts for statistical testing of results, including hypothesis validation, confidence interval calculations, and regression analysis.
 
 ### Draw_Picture 
-绘制各种图的脚本
+​​Description​​: Scripts for generating visualizations 
 
