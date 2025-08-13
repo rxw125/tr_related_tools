@@ -1,0 +1,33 @@
+#__author__ = 'Hui Quan'
+#__mail__ = 'huiquan@genome.cn'
+                                 
+library(ggplot2)
+library(ggpubr)
+                                 
+Args <- commandArgs(T)
+input <- Args[1]
+output <- Args[2]
+title <- Args[3]
+
+dt <- read.table(file=input,sep='\t',header=T)
+m <- data.frame(dt)
+m$CPN <- factor(m$CPN)
+
+pdf(output, w=8,h=6)
+ggplot(data=m,aes(x=CPN,y=RR))+ 
+#geom_bar(stat = "identity",width=0.6) + 
+geom_point(aes(x=CPN,y=RR),size=5)+
+geom_text(data=m,aes(x=CPN,y=CI_high+0.2,label=sprintf("%.3f",p_value)),size=3)+
+geom_pointrange(mapping=aes(y=RR,ymin=CI_low,ymax=CI_high))+
+geom_hline(yintercept = 1,linetype="dotted")+
+ggtitle(title)+
+theme(panel.grid.minor=element_blank(),panel.grid.major=element_blank(),
+        panel.background=element_blank(),panel.border = element_blank(), 
+        axis.line = element_line(linewidth=1),
+        axis.text.x=element_text(vjust=0.5,size = 12,face = "bold"),
+        axis.text.y=element_text(size = 15,face = "bold"),
+        axis.title.y=element_text(size = 15,face = "bold"),
+        axis.title.x=element_text(size = 15,face = "bold"),
+        axis.ticks=element_line(linewidth=1))
+
+dev.off()
