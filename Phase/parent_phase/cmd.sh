@@ -1,6 +1,6 @@
 ## step1 get yak files
 trio_binning/bin/yak count -k31 -b37 -t10 -o assembly/pat.yak FJ0028_fa.hifi.fastq.gz
-trio_binning/bin/yak count -k31 -b37 -t10 -o assembly/mat.yak FJ0028_fa.hifi.fastq.gz
+trio_binning/bin/yak count -k31 -b37 -t10 -o assembly/mat.yak FJ0028_mo.hifi.fastq.gz
 
 ## step2 assembly
 hifiasm -o assembly/p1/FJ0028_p1 -t 24 -1 assembly/pat.yak -2 assembly/mat.yak FJ0028_p1.hifi.fastq.gz 
